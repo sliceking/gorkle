@@ -10,13 +10,14 @@
 <p align="center"><img alt="Logo" src="https://user-images.githubusercontent.com/552328/147838644-0efac538-a97e-4a46-86a0-41e3abdf9f20.png" height="200px"/></p>
 
 ## Table of Contents
+
 * [Introduction](#introduction)
-    * [Overview](#overview)
-    * [Foundation](#foundation)
-      * [Backend](#backend)
-      * [Frontend](#frontend)
-      * [Storage](#storage)
-    * [Screenshots](#screenshots)
+  * [Overview](#overview)
+  * [Foundation](#foundation)
+    * [Backend](#backend)
+    * [Frontend](#frontend)
+    * [Storage](#storage)
+  * [Screenshots](#screenshots)
 * [Getting started](#getting-started)
   * [Dependencies](#dependencies)
   * [Getting the code](#getting-the-code)
@@ -28,11 +29,11 @@
   * [Dependency injection](#dependency-injection)
   * [Test dependencies](#test-dependencies)
 * [Configuration](#configuration)
-    * [Environment overrides](#environment-overrides)
-    * [Environments](#environments)
+  * [Environment overrides](#environment-overrides)
+  * [Environments](#environments)
 * [Database](#database)
-    * [Auto-migrations](#auto-migrations)
-    * [Separate test database](#separate-test-database)
+  * [Auto-migrations](#auto-migrations)
+  * [Separate test database](#separate-test-database)
 * [ORM](#orm)
   * [Entity types](#entity-types)
   * [New entity type](#new-entity-type)
@@ -120,21 +121,21 @@ While many great projects were used to build this, all of which are listed in th
 
 #### Backend
 
-- [Echo](https://echo.labstack.com/): High performance, extensible, minimalist Go web framework.
-- [Ent](https://entgo.io/): Simple, yet powerful ORM for modeling and querying data.
-- [Gomponents](https://github.com/maragudk/gomponents): HTML components written in pure Go. They render to HTML 5, and make it easy for you to build reusable components.
+* [Echo](https://echo.labstack.com/): High performance, extensible, minimalist Go web framework.
+* [Ent](https://entgo.io/): Simple, yet powerful ORM for modeling and querying data.
+* [Gomponents](https://github.com/maragudk/gomponents): HTML components written in pure Go. They render to HTML 5, and make it easy for you to build reusable components.
 
 #### Frontend
 
 Go server-side rendered HTML combined with the projects below enable you to create slick, modern UIs without writing any JavaScript or CSS.
 
-- [HTMX](https://htmx.org/): Access AJAX, CSS Transitions, WebSockets and Server Sent Events directly in HTML, using attributes, so you can build modern user interfaces with the simplicity and power of hypertext.
-- [Alpine.js](https://alpinejs.dev/): Rugged, minimal tool for composing behavior directly in your markup. Think of it like jQuery for the modern web. Plop in a script tag and get going.
-- [DaisyUI](https://daisyui.com/): The [Tailwind CSS](https://tailwindcss.com/) plugin you will love! It provides useful component class names to help you write less code and build faster. No JavaScript dependencies.
+* [HTMX](https://htmx.org/): Access AJAX, CSS Transitions, WebSockets and Server Sent Events directly in HTML, using attributes, so you can build modern user interfaces with the simplicity and power of hypertext.
+* [Alpine.js](https://alpinejs.dev/): Rugged, minimal tool for composing behavior directly in your markup. Think of it like jQuery for the modern web. Plop in a script tag and get going.
+* [DaisyUI](https://daisyui.com/): The [Tailwind CSS](https://tailwindcss.com/) plugin you will love! It provides useful component class names to help you write less code and build faster. No JavaScript dependencies.
 
 #### Storage
 
-- [SQLite](https://sqlite.org/): A small, fast, self-contained, high-reliability, full-featured, SQL database engine and the most used database engine in the world.
+* [SQLite](https://sqlite.org/): A small, fast, self-contained, high-reliability, full-featured, SQL database engine and the most used database engine in the world.
 
 Originally, Postgres and Redis were chosen as defaults but since the aim of this project is rapid, simple development, it was changed to SQLite which now provides the primary data storage as well as persistent, background [task queues](#tasks). For [caching](#cache), a simple in-memory solution is provided. If you need to use something like Postgres or Redis, swapping those in can be done quickly and easily. For reference, [this branch](https://github.com/mikestefanello/pagoda/tree/postgres-redis) contains the code that included those (but is no longer maintained).
 
@@ -181,7 +182,7 @@ cd pagoda
 
 ### Installing tools
 
-Several optional tools are available to make development easier for you. This includes [Ent](#orm) code-generator, for generating ORM code, [Air](https://github.com/air-verse/air) CLI, to provide [live reloading](#live-reloading), and [Tailwind CSS](https://tailwindcss.com/docs/installation/tailwind-cli) CLI, to generate CSS. 
+Several optional tools are available to make development easier for you. This includes [Ent](#orm) code-generator, for generating ORM code, [Air](https://github.com/air-verse/air) CLI, to provide [live reloading](#live-reloading), and [Tailwind CSS](https://tailwindcss.com/docs/installation/tailwind-cli) CLI, to generate CSS.
 
 If you don't want to use Tailwind and/or [Daisy UI](https://daisyui.com/), or don't want to use Tailwind's standalone CLI, but rather `npm`, for example, modify the `tailwind-install` and `css` [make targets](https://github.com/mikestefanello/pagoda/blob/main/Makefile) based on your preferences. If the script cannot automatically determine the proper Tailwind package to install, modify the `TAILWIND_PACKAGE` variable to match your operating system.
 
@@ -211,16 +212,16 @@ When code changes are detected, `make css` will run to re-compile Tailwind style
 
 The container is located at `pkg/services/container.go` and is meant to house all of your application's services and/or dependencies. It is easily extensible and can be created and initialized in a single call. The services currently included in the container are:
 
-- Authentication
-- Cache
-- Configuration
-- Database
-- Files
-- Mail
-- ORM
-- Tasks
-- Validator
-- Web
+* Authentication
+* Cache
+* Configuration
+* Database
+* Files
+* Mail
+* ORM
+* Tasks
+* Validator
+* Web
 
 A new container can be created and initialized via `services.NewContainer()`. It can be later shutdown via `Shutdown()`, which will attempt to gracefully shutdown all services.
 
@@ -306,8 +307,8 @@ Ent relies on code-generation for the entities you create to provide robust, typ
 ### Entity types
 
 The two included entity types are:
-- User
-- PasswordToken
+* User
+* PasswordToken
 
 ### New entity type
 
@@ -385,7 +386,6 @@ The actual registration of a user is not handled within the `AuthClient` but rat
 
 A route is provided for the user to register at `user/register`.
 
-
 ### Admins
 
 A checkbox field has been added to the `User` entity type to indicate if the user has admin access. If your app requires a more robust authorization system, such as roles and permissions, you could easily replace this field and adjust all usage of it accordingly. If a user has this field checked, they will be able to access the [admin panel](#admin-panel). [Middleware](#middleware) is provided to easily restrict access to routes based on admin status.
@@ -421,6 +421,7 @@ To generate a new verification token, the `AuthClient` has a method `GenerateEma
 The admin panel functionality is considered to be in _beta_ and remains under active development, though all features described here are expected to be fully-functional. Please use caution when using these features and be sure to report any issues you encounter.
 
 The _admin panel_ currently includes:
+
 * A completely dynamic UI to manage all entities defined by _Ent_.
 * A section to monitor all [background tasks and queues](#tasks).
 
@@ -441,10 +442,10 @@ Only admin users can access the admin panel. The details are outlined in the [ad
 ### Considerations
 
 Since the generated code is completely dynamic, all entity functionality related to creating and editing must be defined within your _Ent_ schema. Refer to the [User](https://github.com/mikestefanello/pagoda/blob/master/ent/schema/user.go) entity schema as an example.
-- Field validation must be defined within each entity field (ie, validating an email address in a _string_ field).
-- Pre-processing must be defined within entity hooks (ie, hashing the user's password).
-- _Sensitive_ fields will be omitted from the UI, and only modified if a value is provided during creation or editing.
-- _Edges_ must be bound to an [edge field](https://entgo.io/docs/schema-edges#edge-field) if you want them visible and editable.
+* Field validation must be defined within each entity field (ie, validating an email address in a _string_ field).
+* Pre-processing must be defined within entity hooks (ie, hashing the user's password).
+* _Sensitive_ fields will be omitted from the UI, and only modified if a value is provided during creation or editing.
+* _Edges_ must be bound to an [edge field](https://entgo.io/docs/schema-edges#edge-field) if you want them visible and editable.
 
 ### Roadmap
 
@@ -483,7 +484,7 @@ type Example struct {
 }
 ```
 
-2) Register the handler so the router automatically includes it
+1) Register the handler so the router automatically includes it
 
 ```go
 func init() {
@@ -491,7 +492,7 @@ func init() {
 }
 ```
 
-3) Initialize the handler (and inject any required dependencies from the _Container_). This will be called automatically.
+1) Initialize the handler (and inject any required dependencies from the _Container_). This will be called automatically.
 
 ```go
 func (e *Example) Init(c *services.Container) error {
@@ -500,7 +501,7 @@ func (e *Example) Init(c *services.Container) error {
 }
 ```
 
-4) Declare the routes
+1) Declare the routes
 
 **It is highly recommended** that you provide a `Name` for your routes. Most methods on the back and frontend leverage the route name and parameters in order to generate URLs. All route names are currently stored as consts in the `routenames` package so they are accessible from within the `ui` layer.
 
@@ -511,7 +512,7 @@ func (e *Example) Routes(g *echo.Group) {
 }
 ```
 
-5) Implement your routes
+1) Implement your routes
 
 ```go
 func (e *Example) Page(ctx echo.Context) error {
@@ -602,14 +603,14 @@ Before making any quick judgements of your own, I ask that you deeply consider w
 [HTMX](https://htmx.org/) is an awesome JavaScript library allows you to access AJAX, CSS Transitions, WebSockets and Server Sent Events directly in HTML, using attributes, so you can build modern user interfaces with the simplicity and power of hypertext.
 
 Many examples of its usage are available in the included examples:
-- All navigation links use [boost](https://htmx.org/docs/#boosting) which dynamically replaces the page content with an AJAX request, providing a SPA-like experience.
-- All forms use either [boost](https://htmx.org/docs/#boosting) or [hx-post](https://htmx.org/docs/#triggers) to submit via AJAX.
-- The mock search autocomplete modal uses [hx-get](https://htmx.org/docs/#targets) to fetch search results from the server via AJAX and update the UI.
-- The mock posts on the homepage/dashboard use [hx-get](https://htmx.org/docs/#targets) to fetch and page posts via AJAX.
+* All navigation links use [boost](https://htmx.org/docs/#boosting) which dynamically replaces the page content with an AJAX request, providing a SPA-like experience.
+* All forms use either [boost](https://htmx.org/docs/#boosting) or [hx-post](https://htmx.org/docs/#triggers) to submit via AJAX.
+* The mock search autocomplete modal uses [hx-get](https://htmx.org/docs/#targets) to fetch search results from the server via AJAX and update the UI.
+* The mock posts on the homepage/dashboard use [hx-get](https://htmx.org/docs/#targets) to fetch and page posts via AJAX.
 
 All of this can be easily accomplished without writing any JavaScript at all.
 
-Another benefit of [HTMX](https://htmx.org/) is that it's completely backend-agnostic and does not require any special tools or integrations on the backend, though many things are provided here to make it simple. 
+Another benefit of [HTMX](https://htmx.org/) is that it's completely backend-agnostic and does not require any special tools or integrations on the backend, though many things are provided here to make it simple.
 
 #### Header management
 
@@ -651,14 +652,14 @@ The `Request` type in the `ui` package is a foundational helper that provides us
 
 `NewRequest()` will automatically populate the following fields using the `echo.Context` from the current request:
 
-- `Context`: The provided _echo.Context_
-- `CurrentPath`: The requested URL path
-- `IsHome`: If the request was for the homepage
-- `IsAuth`: If the user is authenticated
-- `AuthUser`: The logged-in user entity, if one
-- `CSRF`: The CSRF token, if the middleware is being used
-- `Htmx`: Data from the HTMX headers, if HTMX made the request
-- `Config`: The application configuration, if the middleware is being used
+* `Context`: The provided _echo.Context_
+* `CurrentPath`: The requested URL path
+* `IsHome`: If the request was for the homepage
+* `IsAuth`: If the user is authenticated
+* `AuthUser`: The logged-in user entity, if one
+* `CSRF`: The CSRF token, if the middleware is being used
+* `Htmx`: Data from the HTMX headers, if HTMX made the request
+* `Config`: The application configuration, if the middleware is being used
 
 #### Title and metatags
 
@@ -808,14 +809,14 @@ Then, create a _page_ that includes your form:
 func UserGuestbook(ctx echo.Context, form *forms.Guestbook) error {
     r := ui.NewRequest(ctx)
     r.Title = "User page"
-	
+ 
     content := Div(
         Class("guestbook"),
         H2(Text("My guestbook")),
         P(Text("Hi, please sign my guestbook!")),
         form.Render(r)
     )
-	
+ 
     return r.Render(layouts.Primary, content)
 }
 ```
@@ -840,6 +841,7 @@ func (e *Example) Page(ctx echo.Context) error {
 Using the example form above, this is all you would have to do within the _POST_ callback for your route:
 
 Start by submitting the form via `form.Submit()`, along with the request context. This will:
+
 1. Store a pointer to the form in the _context_ so that your _GET_ callback can access the form values (shown previously). That allows the form to easily be re-rendered with any validation errors it may have as well as the values that were provided.
 2. Parse the input in the _POST_ data to map to the struct so the fields becomes populated. This uses the `form` struct tags to map form input values to the struct fields.
 3. Validate the values in the struct fields according to the rules provided in the optional `validate` struct tags.
@@ -894,6 +896,7 @@ Models are objects built and provided by your _routes_ that can be rendered by y
 A starting SVG icon library is provided in `pkg/ui/icons` with icons from [heroicons](https://heroicons.com/). You are free to use any icons you want and in any manner.
 
 Example:
+
 ```go
 A(
   Href("/user/123"),
@@ -933,10 +936,10 @@ Flash messaging requires that [sessions](#sessions) and the session middleware a
 #### Creating messages
 
 There are four types of messages, and each can be created as follows:
-- Success: `msg.Success(ctx echo.Context, message string)`
-- Info: `msg.Info(ctx echo.Context, message string)`
-- Warning: `msg.Warning(ctx echo.Context, message string)`
-- Error: `msg.Error(ctx echo.Context, message string)`
+* Success: `msg.Success(ctx echo.Context, message string)`
+* Info: `msg.Info(ctx echo.Context, message string)`
+* Warning: `msg.Warning(ctx echo.Context, message string)`
+* Error: `msg.Error(ctx echo.Context, message string)`
 
 #### Rendering messages
 
@@ -950,10 +953,10 @@ A very basic mechanism is provided to handle and facilitate paging located in `p
 
 Methods include:
 
-- `SetItems(items int)`: Set the total amount of items in the entire result-set
-- `IsBeginning()`: Determine if the pager is at the beginning of the pages
-- `IsEnd()`: Determine if the pager is at the end of the pages
-- `GetOffset()`: Get the offset which can be useful in constructing a paged database query
+* `SetItems(items int)`: Set the total amount of items in the entire result-set
+* `IsBeginning()`: Determine if the pager is at the beginning of the pages
+* `IsEnd()`: Determine if the pager is at the end of the pages
+* `GetOffset()`: Get the offset which can be useful in constructing a paged database query
 
 There is currently no generic component to easily render a pager, but the homepage does have an example.
 
@@ -1092,11 +1095,13 @@ Static files, which are intended to be CSS, JS, UI images, etc, are currently co
 While it's ideal to use cache control headers on your static files so browsers cache the files, you need a way to bust the cache in case the files are changed. To do this, a function, `StaticFile()`, is provided in the `ui` package to generate a static file URL for a given file that appends a cache-buster query. This query string is generated using the timestamp of when the app started and persists until the application restarts.
 
 For example, to render a file located in `public/static/picture.png`, you would use:
+
 ```go
 return Img(Src(ui.StaticFile("picture.png")))
 ```
 
 Which would result in:
+
 ```html
 <img src="/static/picture.png?v=1741053493"/>
 ```
@@ -1153,9 +1158,9 @@ This will use the HTML provided when rendering the _gomponent_ as the email body
 
 By default, the application will not use HTTPS but it can be enabled easily. Just alter the following configuration:
 
-- `Config.HTTP.TLS.Enabled`: `true`
-- `Config.HTTP.TLS.Certificate`: Full path to the certificate file
-- `Config.HTTP.TLS.Key`: Full path to the key file
+* `Config.HTTP.TLS.Enabled`: `true`
+* `Config.HTTP.TLS.Certificate`: Full path to the certificate file
+* `Config.HTTP.TLS.Key`: Full path to the key file
 
 To use _Let's Encrypt_ follow [this guide](https://echo.labstack.com/cookbook/auto-tls/#server).
 
@@ -1171,17 +1176,19 @@ The provided implementation uses the relatively new [log/slog](https://go.dev/bl
 
 ### Context
 
-The simple `pkg/log` package provides the ability to set and get a logger from the Echo context. This is especially useful when you use the provided logger middleware (see below). If you intend to use a different logger, modify these methods to receive and return the logger of your choice. 
+The simple `pkg/log` package provides the ability to set and get a logger from the Echo context. This is especially useful when you use the provided logger middleware (see below). If you intend to use a different logger, modify these methods to receive and return the logger of your choice.
 
 ### Usage
 
 Adding a logger to the context:
+
 ```go
 logger := slog.New(logHandler).With("id", requestId)
 log.Set(ctx, logger)
 ```
 
 Access and use the logger:
+
 ```go
 func (h *handler) Page(ctx echo.Context) error {
     log.Ctx(ctx).Info("send a message to the log",
@@ -1207,25 +1214,27 @@ The `LogRequest()` middleware is a replacement for Echo's `Logger()` middleware 
 
 ## Credits
 
+ok
 Thank you to all the following amazing projects for making this possible.
 
-- [afero](https://github.com/spf13/afero)
-- [air](https://github.com/air-verse/air)
-- [alpinejs](https://github.com/alpinejs/alpine)
-- [backlite](https://github.com/mikestefanello/backlite)
-- [daisyui](https://github.com/saadeghi/daisyui)
-- [echo](https://github.com/labstack/echo)
-- [ent](https://github.com/ent/ent)
-- [go](https://go.dev/)
-- [go-sqlite3](https://github.com/mattn/go-sqlite3)
-- [gomponents](https://github.com/maragudk/gomponents)
-- [goquery](https://github.com/PuerkitoBio/goquery)
-- [htmx](https://github.com/bigskysoftware/htmx)
-- [jwt](https://github.com/golang-jwt/jwt)
-- [otter](https://github.com/maypok86/otter)
-- [sessions](https://github.com/gorilla/sessions)
-- [sqlite](https://sqlite.org/)
-- [tailwindcss](https://github.com/tailwindlabs/tailwindcss)
-- [testify](https://github.com/stretchr/testify)
-- [validator](https://github.com/go-playground/validator)
-- [viper](https://github.com/spf13/viper)
+* [afero](https://github.com/spf13/afero)
+* [air](https://github.com/air-verse/air)
+* [alpinejs](https://github.com/alpinejs/alpine)
+* [backlite](https://github.com/mikestefanello/backlite)
+* [daisyui](https://github.com/saadeghi/daisyui)
+* [echo](https://github.com/labstack/echo)
+* [ent](https://github.com/ent/ent)
+* [go](https://go.dev/)
+* [go-sqlite3](https://github.com/mattn/go-sqlite3)
+* [gomponents](https://github.com/maragudk/gomponents)
+* [goquery](https://github.com/PuerkitoBio/goquery)
+* [htmx](https://github.com/bigskysoftware/htmx)
+* [jwt](https://github.com/golang-jwt/jwt)
+* [otter](https://github.com/maypok86/otter)
+* [sessions](https://github.com/gorilla/sessions)
+* [sqlite](https://sqlite.org/)
+* [tailwindcss](https://github.com/tailwindlabs/tailwindcss)
+* [testify](https://github.com/stretchr/testify)
+* [validator](https://github.com/go-playground/validator)
+* [viper](https://github.com/spf13/viper)
+
